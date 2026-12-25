@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IT Support and Cloud Administration professional offering AWS, Microsoft 365, Azure identity, Exchange Online, Intune and remote IT support.">
+  <meta name="theme-color" content="#0b1730">
+  <title>IT Support &amp; Cloud Administration | ITCloud Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'navy-bg': '#0B1730',
+            'navy-surface': '#0F1F3D',
+            'navy-card': '#13264A',
+            'navy-elevated': '#18305C',
+            'navy-border': '#253E6B',
+            'cyan-accent': '#38BDF8',
+            'cyan-hover': '#7DD3FC',
+            'cyan-tint': '#0C2D48',
+            'emerald-accent': '#34D399',
+            'emerald-tint': '#0B332A',
+            'ink-primary': '#F8FAFC',
+            'ink-secondary': '#CBD5E1',
+            'ink-muted': '#94A3B8',
+            'ink-on-cyan': '#061224',
+          },
+          fontFamily: {
+            'display': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes float-orb-1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(16px, -14px) scale(1.08); }
+    }
+    @keyframes float-orb-2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-14px, 16px) scale(1.06); }
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.8; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes hero-slide-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scroll-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    .animate-orb-1 { animation: float-orb-1 7s ease-in-out infinite; }
+    .animate-orb-2 { animation: float-orb-2 9s ease-in-out infinite; }
+    .animate-pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .animate-hero-1 { animation: hero-slide-up 0.6s cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-hero-2 { animation: hero-slide-up 0.6s cubic-bezier(0.2, 0, 0, 1) 0.14s both; }
+    .animate-scroll-float { animation: scroll-float 2s ease-in-out infinite; }
+    .reveal { transition: opacity 0.55s cubic-bezier(0.2, 0, 0, 1), transform 0.55s cubic-bezier(0.2, 0, 0, 1); }
+    .reveal-pending { opacity: 0; transform: translateY(18px); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-orb-1, .animate-orb-2, .animate-pulse-ring, .animate-hero-1, .animate-hero-2, .animate-scroll-float { animation: none !important; }
+      .reveal { transition: none !important; }
+      .reveal-pending { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-navy-bg text-ink-primary font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-navy-bg relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Interactive Particle Constellation Background -->
+    <canvas id="cloud-particles" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-navy-bg/95 border-b border-navy-border">
+      <nav class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4" aria-label="Main navigation">
+        <a href="#home" class="font-display font-bold text-xl tracking-tight text-ink-primary flex items-center gap-2">
+          <span class="w-8 h-8 rounded bg-cyan-accent text-ink-on-cyan flex items-center justify-center text-sm font-bold">IT</span>
+          <span>IT<span class="text-cyan-accent">Cloud</span></span>
+        </a>
+
+        <button id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden p-2 rounded border border-navy-border text-ink-primary hover:border-cyan-accent">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <div id="nav-links" class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#about" class="text-ink-secondary hover:text-cyan-accent transition-colors">About</a>
+          <a href="#services" class="text-ink-secondary hover:text-cyan-accent transition-colors">Services</a>
+          <a href="#skills" class="text-ink-secondary hover:text-cyan-accent transition-colors">Skills</a>
+          <a href="#projects" class="text-ink-secondary hover:text-cyan-accent transition-colors">Projects</a>
+          <a href="#contact" class="px-4 py-2 rounded bg-cyan-accent text-ink-on-cyan font-semibold hover:bg-cyan-hover transition-colors">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 relative z-10">
+
+      <!-- Hero Section -->
+      <section id="home" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-b border-navy-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-7 flex flex-col gap-6 animate-hero-1">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-navy-card border border-navy-border font-mono text-xs text-cyan-accent uppercase tracking-wider">
+              <span class="relative flex w-2 h-2" aria-hidden="true">
+                <span class="animate-pulse-ring absolute inline-flex w-full h-full rounded-full bg-emerald-accent"></span>
+                <span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-accent"></span>
+              </span>
+              <span>IT SUPPORT • CLOUD ADMINISTRATION</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl md:text-5xl text-ink-primary leading-tight tracking-tight text-balance">
+              Reliable IT Support.<br>
+              <span class="text-cyan-accent">Practical Cloud Solutions.</span>
+            </h1>
+
+            <p class="text-base text-ink-secondary leading-relaxed max-w-prose text-pretty">
+              IT Support and Cloud Administration professional with <strong class="text-ink-primary">5 years of experience</strong> across end-user support, Microsoft 365 administration and hands-on AWS services.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded bg-cyan-accent text-ink-on-cyan font-semibold text-sm hover:bg-cyan-hover hover:-translate-y-0.5 transition-[background-color,transform] duration-150">
+                Get in touch
+              </a>
+              <a href="#projects" class="inline-flex items-center justify-center px-6 py-3 rounded border border-navy-border bg-navy-card text-ink-primary font-semibold text-sm hover:border-cyan-accent hover:-translate-y-0.5 transition-[border-color,transform] duration-150">
+                View project
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-navy-border">
+              <div>
+                <strong class="block font-display font-bold text-xl text-ink-primary tabular-nums">5 Years</strong>
+                <span class="text-xs text-ink-muted">IT support experience</span>
+              </div>
+              <div>
+                <strong class="block font-display font-bold text-xl text-cyan-accent">AWS</strong>
+                <span class="text-xs text-ink-muted">Hands-on cloud practice</span>
+              </div>
+              <div>
+                <strong class="block font-display font-bold text-xl text-emerald-accent">M365</strong>
+                <span class="text-xs text-ink-muted">Administration support</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Animated Technical Focus Card -->
+          <div class="lg:col-span-5 animate-hero-2">
+            <div class="relative overflow-hidden rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4 hover:border-cyan-accent/60 transition-colors duration-200" aria-label="Technical focus areas">
+              <div class="animate-orb-1 pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-cyan-accent/15 blur-2xl" aria-hidden="true"></div>
+              <div class="animate-orb-2 pointer-events-none absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-emerald-accent/15 blur-2xl" aria-hidden="true"></div>
+
+              <p class="relative font-mono text-xs text-cyan-accent uppercase tracking-widest">TECHNICAL FOCUS</p>
+
+              <div class="relative rounded-lg bg-navy-surface/90 border border-navy-border p-4 flex items-center gap-4 hover:border-cyan-accent/60 hover:-translate-y-0.5 transition-[border-color,transform] duration-150">
+                <span class="w-10 h-10 rounded-lg bg-cyan-tint text-cyan-accent flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cloud</span>
+                </span>
+                <div>
+                  <strong class="block font-display font-semibold text-base text-ink-primary">AWS Cloud</strong>
+                  <small class="font-mono text-xs text-ink-muted">EC2 • S3 • IAM • VPC • Route 53</small>
+                </div>
+              </div>
+
+              <div class="relative rounded-lg bg-navy-surface/90 border border-navy-border p-4 flex items-center gap-4 hover:border-cyan-accent/60 hover:-translate-y-0.5 transition-[border-color,transform] duration-150">
+                <span class="w-10 h-10 rounded-lg bg-cyan-tint text-cyan-accent flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+                </span>
+                <div>
+                  <strong class="block font-display font-semibold text-base text-ink-primary">Microsoft 365</strong>
+                  <small class="font-mono text-xs text-ink-muted">Users • Licenses • Exchange Online</small>
+                </div>
+              </div>
+
+              <div class="relative rounded-lg bg-navy-surface/90 border border-navy-border p-4 flex items-center gap-4 hover:border-cyan-accent/60 hover:-translate-y-0.5 transition-[border-color,transform] duration-150">
+                <span class="w-10 h-10 rounded-lg bg-emerald-tint text-emerald-accent flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">terminal</span>
+                </span>
+                <div>
+                  <strong class="block font-display font-semibold text-base text-ink-primary">IT Support</strong>
+                  <small class="font-mono text-xs text-ink-muted">Helpdesk • Windows • Troubleshooting</small>
+                </div>
+              </div>
+
+              <div class="relative pt-2 border-t border-navy-border font-mono text-xs text-ink-muted text-center">
+                Professional support • Clear documentation • Practical delivery
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-12 flex flex-col items-center gap-1.5 text-ink-muted">
+          <span class="font-mono text-[11px] uppercase tracking-widest">Scroll</span>
+          <span class="material-symbols-outlined text-[18px] animate-scroll-float text-cyan-accent" aria-hidden="true">keyboard_arrow_down</span>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="max-w-6xl mx-auto px-6 py-20 border-b border-navy-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <p class="font-mono text-xs text-cyan-accent uppercase tracking-widest">ABOUT ME</p>
+            <h2 class="font-display font-bold text-3xl text-ink-primary">IT operations with a growing cloud focus.</h2>
+            <p class="text-base text-ink-primary font-medium leading-relaxed">
+              I am an IT Support and Cloud Administration professional with 5 years of experience supporting users, managing Microsoft 365 environments and troubleshooting workplace technology.
+            </p>
+            <p class="text-base text-ink-secondary leading-relaxed">
+              My experience includes Microsoft 365 user and license administration, Exchange Online support, Microsoft Entra ID (Azure AD), MFA assistance, basic Intune enrollment support, Windows troubleshooting, laptop setup and IT helpdesk operations. I also have practical hands-on experience with selected AWS services and have completed a client project involving DNS configuration, Amazon SES and a third-party SMS gateway.
+            </p>
+            <p class="rounded-lg bg-navy-card border border-navy-border px-4 py-3 text-sm text-ink-muted">
+              I describe my AWS capability as hands-on/basic cloud implementation experience and take on work that matches my demonstrated skills.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-xl overflow-hidden border border-navy-border bg-navy-card hover:border-cyan-accent/60 transition-colors duration-200">
+              <img src="images/image_1.png" alt="IT and cloud administration workstation with dual monitors" class="w-full h-64 object-cover">
+              <div class="px-4 py-3 border-t border-navy-border font-mono text-xs text-ink-muted">
+                Enterprise IT Operations • M365 &amp; Cloud Monitoring
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="max-w-6xl mx-auto px-6 py-20 border-b border-navy-border">
+        <div class="flex flex-col gap-2 mb-10">
+          <p class="font-mono text-xs text-cyan-accent uppercase tracking-widest">WHAT I CAN HELP WITH</p>
+          <h2 class="font-display font-bold text-3xl text-ink-primary">Services</h2>
+          <p class="text-base text-ink-secondary">Practical support for small businesses, teams and individuals.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <article class="service-card h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4 hover:border-cyan-accent/70 hover:-translate-y-1 transition-[border-color,transform] duration-200">
+            <span class="w-10 h-10 rounded-lg bg-cyan-tint text-cyan-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cloud</span>
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink-primary">AWS Cloud Support</h3>
+              <p class="text-sm text-ink-secondary mt-1">Assistance with basic cloud resource setup and configuration.</p>
+            </div>
+            <ul class="list-disc list-inside text-sm text-ink-muted flex flex-col gap-1">
+              <li>EC2 and S3 setup</li>
+              <li>IAM users and permissions</li>
+              <li>VPC and security groups</li>
+              <li>ALB, target groups and Auto Scaling</li>
+              <li>CloudWatch and Route 53 basics</li>
+            </ul>
+          </article>
+
+          <article class="service-card h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4 hover:border-cyan-accent/70 hover:-translate-y-1 transition-[border-color,transform] duration-200">
+            <span class="w-10 h-10 rounded-lg bg-cyan-tint text-cyan-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink-primary">Microsoft 365 Administration</h3>
+              <p class="text-sm text-ink-secondary mt-1">Day-to-day Microsoft 365 administration and user support.</p>
+            </div>
+            <ul class="list-disc list-inside text-sm text-ink-muted flex flex-col gap-1">
+              <li>User creation and management</li>
+              <li>License assignment</li>
+              <li>Microsoft 365 Admin Center support</li>
+              <li>Account and application troubleshooting</li>
+            </ul>
+          </article>
+
+          <article class="service-card h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4 hover:border-cyan-accent/70 hover:-translate-y-1 transition-[border-color,transform] duration-200">
+            <span class="w-10 h-10 rounded-lg bg-cyan-tint text-cyan-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink-primary">Identity &amp; Exchange Support</h3>
+              <p class="text-sm text-ink-secondary mt-1">Support for identity, access and email administration tasks.</p>
+            </div>
+            <ul class="list-disc list-inside text-sm text-ink-muted flex flex-col gap-1">
+              <li>Entra ID (Azure AD) user support</li>
+              <li>MFA and password assistance</li>
+              <li>Exchange Online mailbox support</li>
+              <li>Shared mailboxes and distribution groups</li>
+              <li>Outlook troubleshooting</li>
+            </ul>
+          </article>
+
+          <article class="service-card h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4 hover:border-cyan-accent/70 hover:-translate-y-1 transition-[border-color,transform] duration-200">
+            <span class="w-10 h-10 rounded-lg bg-emerald-tint text-emerald-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">devices</span>
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink-primary">Intune &amp; Endpoint Support</h3>
+              <p class="text-sm text-ink-secondary mt-1">Basic endpoint administration and enrollment assistance.</p>
+            </div>
+            <ul class="list-disc list-inside text-sm text-ink-muted flex flex-col gap-1">
+              <li>Device enrollment assistance</li>
+              <li>Basic device management</li>
+              <li>Enrollment troubleshooting</li>
+              <li>Device setup support</li>
+            </ul>
+          </article>
+
+          <article class="service-card h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4 hover:border-cyan-accent/70 hover:-translate-y-1 transition-[border-color,transform] duration-200">
+            <span class="w-10 h-10 rounded-lg bg-emerald-tint text-emerald-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">support_agent</span>
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink-primary">Remote IT Helpdesk</h3>
+              <p class="text-sm text-ink-secondary mt-1">End-user support for common workplace technology issues.</p>
+            </div>
+            <ul class="list-disc list-inside text-sm text-ink-muted flex flex-col gap-1">
+              <li>Windows and desktop troubleshooting</li>
+              <li>Laptop setup and software installation</li>
+              <li>Microsoft Office and Outlook support</li>
+              <li>Ticket updates and documentation</li>
+            </ul>
+          </article>
+
+          <article class="service-card h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4 hover:border-cyan-accent/70 hover:-translate-y-1 transition-[border-color,transform] duration-200">
+            <span class="w-10 h-10 rounded-lg bg-emerald-tint text-emerald-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person_add</span>
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink-primary">IT Onboarding &amp; Offboarding</h3>
+              <p class="text-sm text-ink-secondary mt-1">Assistance with employee IT setup and access lifecycle tasks.</p>
+            </div>
+            <ul class="list-disc list-inside text-sm text-ink-muted flex flex-col gap-1">
+              <li>New user account setup</li>
+              <li>License and access provisioning</li>
+              <li>Laptop preparation</li>
+              <li>Offboarding and access removal assistance</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="max-w-6xl mx-auto px-6 py-20 border-b border-navy-border">
+        <div class="flex flex-col gap-2 mb-10">
+          <p class="font-mono text-xs text-cyan-accent uppercase tracking-widest">TECHNICAL TOOLKIT</p>
+          <h2 class="font-display font-bold text-3xl text-ink-primary">Skills &amp; technologies</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <div class="h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4">
+            <h3 class="font-display font-bold text-lg text-cyan-accent">AWS</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">EC2</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">S3</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">IAM</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">VPC</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Application Load Balancer</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Target Groups</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Security Groups</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">CloudWatch</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Auto Scaling</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Route 53</span>
+            </div>
+            <small class="text-xs text-ink-muted mt-auto">Basic / hands-on experience; scope depends on project requirements.</small>
+          </div>
+
+          <div class="h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4">
+            <h3 class="font-display font-bold text-lg text-cyan-accent">Microsoft</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Microsoft 365</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Entra ID / Azure AD</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Exchange Online</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Microsoft Intune</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">MFA</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Outlook</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Windows Support</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-navy-card border border-navy-border p-6 flex flex-col gap-4">
+            <h3 class="font-display font-bold text-lg text-emerald-accent">IT Operations</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Helpdesk Support</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Ticket Management</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Hardware Troubleshooting</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Software Installation</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Employee Onboarding</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Documentation</span>
+              <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Basic DNS / Networking</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Client Project Section -->
+      <section id="projects" class="max-w-5xl mx-auto px-6 py-20 border-b border-navy-border">
+        <div class="flex flex-col gap-2 mb-8">
+          <p class="font-mono text-xs text-cyan-accent uppercase tracking-widest">SELECTED WORK</p>
+          <h2 class="font-display font-bold text-3xl text-ink-primary">Client project</h2>
+        </div>
+
+        <article class="rounded-xl bg-navy-card border border-navy-border overflow-hidden flex flex-col hover:border-cyan-accent/50 transition-colors duration-200">
+          <img src="images/image_2.png" alt="Cloud server infrastructure with glowing cyan and emerald LEDs" class="w-full h-56 object-cover border-b border-navy-border">
+          <div class="p-6 md:p-8 flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="font-mono text-xs text-cyan-accent uppercase tracking-wider">CLIENT PROJECT</span>
+              <span class="px-3 py-1 rounded bg-emerald-tint text-emerald-accent font-mono text-xs">Completed &amp; delivered</span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <h3 class="font-display font-bold text-2xl text-ink-primary">Domain DNS Configuration &amp; Email/SMS Integration</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">
+                Configured and verified domain DNS records by coordinating Cloudflare DNS settings with Amazon Route 53. Set up Amazon Simple Email Service (SES) for bulk email communication and integrated a third-party SMS gateway for SMS notifications.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-navy-border">
+              <div>
+                <h4 class="font-display font-semibold text-sm text-ink-primary mb-2">Work performed</h4>
+                <ul class="list-disc list-inside text-sm text-ink-muted flex flex-col gap-1.5">
+                  <li>Coordinated Cloudflare and Route 53 DNS records</li>
+                  <li>Matched and verified DNS record values</li>
+                  <li>Configured Amazon SES for bulk email communication</li>
+                  <li>Integrated a third-party SMS gateway</li>
+                  <li>Tested the configured services and completed client handover</li>
+                </ul>
+              </div>
+              <div class="flex flex-col gap-3">
+                <h4 class="font-display font-semibold text-sm text-ink-primary">Technologies</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Amazon Route 53</span>
+                  <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Amazon SES</span>
+                  <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Cloudflare</span>
+                  <span class="px-2.5 py-1 rounded bg-navy-surface border border-navy-border font-mono text-xs text-ink-primary">Third-party SMS gateway</span>
+                </div>
+                <p class="text-xs text-ink-muted">SMS provider name not listed because it has not been confirmed.</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-ink-muted pt-3 border-t border-navy-border">
+              Project description is limited to the tasks confirmed. It does not imply that domain nameservers were changed or that the SMS gateway was an AWS service.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="max-w-5xl mx-auto px-6 py-20">
+        <div class="rounded-xl bg-navy-card border border-navy-border p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div class="flex flex-col gap-2 max-w-lg">
+            <p class="font-mono text-xs text-cyan-accent uppercase tracking-widest">LET&#39;S CONNECT</p>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-ink-primary">Need IT or cloud administration support?</h2>
+            <p class="text-sm text-ink-secondary">Share your requirements and I can discuss whether they match my experience and availability.</p>
+            <p class="font-mono text-xs text-cyan-accent pt-1">satyamguptasln1@gmail.com</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="mailto:satyamguptasln1@gmail.com" class="px-5 py-3 rounded bg-cyan-accent text-ink-on-cyan font-semibold text-sm hover:bg-cyan-hover hover:-translate-y-0.5 transition-[background-color,transform] duration-150">
+              Email me
+            </a>
+            <a href="https://www.linkedin.com/in/satyamsgupta" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded border border-navy-border bg-navy-surface text-ink-primary font-semibold text-sm hover:border-cyan-accent hover:-translate-y-0.5 transition-[border-color,transform] duration-150">
+              LinkedIn profile
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-navy-border bg-navy-surface relative z-10">
+      <div class="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-ink-muted">
+        <span>© <span id="year">2026</span> IT Support &amp; Cloud Administration</span>
+        <span>Built for a professional portfolio</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const toggle = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+      if (toggle && navLinks) {
+        toggle.addEventListener('click', function () {
+          const isOpen = !navLinks.classList.contains('hidden');
+          navLinks.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Enhanced Cloud Aurora + Blueprint Grid + Constellation Particle Background
+      const canvas = document.getElementById('cloud-particles');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        let tick = 0;
+        const mouse = { x: -9999, y: -9999 };
+
+        function resizeCanvas() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+          const count = Math.min(75, Math.max(32, Math.floor((width * height) / 19000)));
+          particles = [];
+          for (let i = 0; i < count; i++) {
+            const isCyan = i % 3 === 0;
+            const isEmerald = i % 7 === 0;
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.5,
+              vy: (Math.random() - 0.5) * 0.5,
+              r: isCyan ? 2.0 : (isEmerald ? 1.8 : 1.3),
+              color: isEmerald
+                ? 'rgba(52, 211, 153, 0.55)'
+                : (isCyan ? 'rgba(56, 189, 248, 0.52)' : 'rgba(148, 163, 184, 0.28)'),
+            });
+          }
+        }
+
+        function drawFrame(animate) {
+          ctx.clearRect(0, 0, width, height);
+          if (animate) tick += 0.008;
+
+          // 1. Drifting aurora glow
+          const ax1 = width * (0.25 + 0.12 * Math.sin(tick));
+          const ay1 = height * (0.28 + 0.10 * Math.cos(tick * 0.8));
+          const g1 = ctx.createRadialGradient(ax1, ay1, 20, ax1, ay1, width * 0.48);
+          g1.addColorStop(0, 'rgba(56, 189, 248, 0.11)');
+          g1.addColorStop(1, 'rgba(11, 23, 48, 0)');
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, width, height);
+
+          const ax2 = width * (0.76 + 0.10 * Math.cos(tick * 0.9));
+          const ay2 = height * (0.68 + 0.10 * Math.sin(tick * 0.7));
+          const g2 = ctx.createRadialGradient(ax2, ay2, 20, ax2, ay2, width * 0.44);
+          g2.addColorStop(0, 'rgba(52, 211, 153, 0.08)');
+          g2.addColorStop(1, 'rgba(11, 23, 48, 0)');
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, width, height);
+
+          // 2. Subtle blueprint grid
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.035)';
+          ctx.lineWidth = 1;
+          const step = 64;
+          for (let gx = 0; gx < width; gx += step) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx, height);
+            ctx.stroke();
+          }
+          for (let gy = 0; gy < height; gy += step) {
+            ctx.beginPath();
+            ctx.moveTo(0, gy);
+            ctx.lineTo(width, gy);
+            ctx.stroke();
+          }
+
+          // 3. Glowing particles & constellation lines
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (animate) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.x < 0 || p.x > width) p.vx *= -1;
+              if (p.y < 0 || p.y > height) p.vy *= -1;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const dx = p.x - q.x;
+              const dy = p.y - q.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 140) {
+                const alpha = (1 - dist / 140) * 0.16;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = 'rgba(56, 189, 248, ' + alpha.toFixed(3) + ')';
+                ctx.lineWidth = 0.85;
+                ctx.stroke();
+              }
+            }
+
+            const mdx = p.x - mouse.x;
+            const mdy = p.y - mouse.y;
+            const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+            if (mdist < 160) {
+              const mAlpha = (1 - mdist / 160) * 0.30;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = 'rgba(52, 211, 153, ' + mAlpha.toFixed(3) + ')';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+          if (animate) {
+            requestAnimationFrame(function () { drawFrame(true); });
+          }
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', function (e) {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseleave', function () {
+          mouse.x = -9999;
+          mouse.y = -9999;
+        });
+        drawFrame(!prefersReduced);
+      }
+    })();
+  </script>
+
+
+</body></html>
